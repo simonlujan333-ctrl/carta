@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para ti 💖</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe6e6, #fff);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .carta {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        h2 {
+            color: #ff4d6d;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .botones {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff1f4a;
+        }
+
+        #no {
+            background-color: #ccc;
+            color: black;
+            position: relative;
+        }
+
+        .corazon {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: flotar 4s linear infinite;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-600px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="carta">
+        <h2>Hola 💖</h2>
+        <p>
+            Quería decirte algo que me nace decirte.<br><br>
+            Me caes muy bien y me encantaría invitarte a salir<br>
+            este sábado, pasar un rato bonito contigo<br><br>
+            y compartir algo especial ✨🌸
+        </p>
+
+        <div class="botones">
+            <button onclick="aceptar()">Sí 💖</button>
+            <button id="no" onmouseover="mover()">No 😅</button>
+        </div>
+    </div>
+
+    <script>
+        function aceptar() {
+            alert("💖 ¡Me haría muy feliz! 💖\nEntonces este sábado es una cita ✨");
+            for (let i = 0; i < 20; i++) {
+                crearCorazon();
+            }
+        }
+
+        function mover() {
+            const btn = document.getElementById("no");
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerHTML = "💖";
+            corazon.style.left = Math.random() * window.innerWidth + "px";
+            corazon.style.bottom = "0px";
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>
